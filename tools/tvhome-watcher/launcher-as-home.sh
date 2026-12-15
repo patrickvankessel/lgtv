@@ -40,10 +40,23 @@ fi
 # The app manager (sam) read the app list before this ran and still has the stock home's
 # native appinfo cached; restart it so it re-reads com.webos.app.home from the mount
 # (systemd brings it straight back). This kills any app running at this moment — so
-# remember what was in front and relaunch it afterwards.
+# remember what was in front and restore it as soon as sam answers again.
 FG_BEFORE=$(luna-send -n 1 -w 4000 luna://com.webos.applicationManager/getForegroundAppInfo '{}' </dev/null 2>/dev/null | sed -n 's/.*"appId":"\([^"]*\)".*/\1/p')
 systemctl restart sam >>"$LOG" 2>&1 && log "restarted sam (fg before: '$FG_BEFORE')" || log "sam restart failed"
-sleep 4
+
+# Wait (bounded) for sam to answer, then restore the pre-restart front app right away.
+# (Home itself is relaunched by the system after a sam restart; only other apps/inputs
+# need us.) This shortens the visible gap vs the old fixed sleep.
+sam_up() { luna-send -n 1 -w 2000 luna://com.webos.applicationManager/getForegroundAppInfo '{}' </dev/null 2>/dev/null | grep -q 'returnValue'; }
+m=0
+while [ "$m" -lt 12 ] && ! sam_up; do m=$((m + 1)); sleep 1; done
+log "sam answering after ~${m}s"
+case "$FG_BEFORE" in
+  ""|"com.webos.app.home"|"com.webos.app.inputcommon") ;;
+  *)
+    luna-send -n 1 -w 5000 luna://com.webos.applicationManager/launch "{\"id\":\"$FG_BEFORE\"}" >>"$LOG" 2>&1
+    log "restored '$FG_BEFORE' early (killed by the restart)" ;;
+esac
 
 # Wait for the loopback helper to be listening (boot race; the helper node takes seconds).
 helper_listening() { grep -q "0100007F:B235 00000000:0000 0A" /proc/net/tcp 2>/dev/null; }
