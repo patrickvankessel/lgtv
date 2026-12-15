@@ -33,6 +33,15 @@ idle, no auto-resume) — a major false "stuck" cause. Tooling for the next sess
 (boot-time measurement), `guard-app.sh` (screensaver guard). **Current TV state: unblocked
 except the 6 firmware domains (boot-verified).** See `docs/HANDOFF-DISNEY-PEACOCK.md`.
 
+**2026-12-15 session (takeover window + app kills):** `systemctl restart sam` kills
+running apps but is REQUIRED for the swap (without it sam relaunches the stock *native*
+home — black screen; verified). Takeover script v3 deployed: persistent logs,
+sam/eim readiness gate, **conditional launch** (never launches home over a user app;
+verified live — HDMI1 boot stood down). Watcher: boot loop no-fight + helper liveness
+check. Residual: apps launched in the ~20–40 s window still die at the restart — next
+fix is running the takeover earlier in boot. Full record:
+`staging/logs/session-2026-12-15.md`.
+
 Read this first, then `docs/RECOVERY.md` before touching the TV.
 
 ---

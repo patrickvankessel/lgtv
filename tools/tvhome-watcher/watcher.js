@@ -22,7 +22,9 @@ var HOME_IDS = [APP_ID, 'com.webos.app.home'];
 var HOME_ID = mountActive() ? 'com.webos.app.home' : APP_ID;
 var HOME_CODE = 773; // LG Magic Remote HOME (confirmed on 55UR8040; probe verifies per-TV)
 var EVENT_SIZE = 16; // 32-bit struct input_event; probe verifies
-var LOG = '/tmp/tvhome-watcher.log';
+var LOGDIR = '/var/lib/webosbrew/logs';
+try { fs.mkdirSync(LOGDIR, {recursive: true}); } catch (e) { /* ignore */ }
+var LOG = LOGDIR + '/tvhome-watcher.log';
 var PROBE = process.argv.indexOf('--probe') !== -1;
 
 function log(msg) { try { fs.appendFileSync(LOG, '[' + new Date().toISOString() + '] ' + msg + '\n'); } catch (e) { /* ignore */ } }
@@ -70,10 +72,12 @@ function homeCycle(reason) {
 }
 
 // Boot: two phases until the window ends.
-//  1. Until the launcher has been seen once: keep launching it (covers the boot input
-//     screen / anything else that owns the screen early).
+//  1. Until the launcher has been seen once: launch it only over empty/boot screens.
+//     If anything else is in front (e.g. a user app launched during the takeover
+//     window), stand down — never yank the user out of an app.
 //  2. After that: only cover LG home appearances (a pre-takeover HOME press) — never
 //     fight the user's chosen apps or inputs.
+var BOOT_SCREENS = ['', 'com.webos.app.inputcommon'];
 var bootDeadline = Date.now() + 120000;
 var bootLauncherSeen = false;
 function bootLoop() {
@@ -83,7 +87,12 @@ function bootLoop() {
       if (!bootLauncherSeen) log('boot loop: launcher in front');
       bootLauncherSeen = true;
     } else if (!bootLauncherSeen) {
-      launch('boot');
+      if (BOOT_SCREENS.indexOf(app) !== -1) {
+        launch('boot');
+      } else {
+        bootLauncherSeen = true;
+        log('boot loop: ' + app + ' in front; standing down (no launch)');
+      }
     } else if (!mountActive() && app === 'com.webos.app.home') {
       launch('boot: cover lg home');
     }
@@ -141,6 +150,17 @@ setInterval(function () {
     homeCycle('wake');
   }
 }, 1000);
+
+// Helper liveness: nothing supervises launcher-service.js after init.d. If the loopback
+// helper dies mid-session, home breaks until the app restarts — check + restart it.
+setInterval(function () {
+  var ok = false;
+  try { ok = fs.readFileSync('/proc/net/tcp', 'utf8').indexOf('0100007F:B235 00000000:0000 0A') !== -1; } catch (e) { /* ignore */ }
+  if (!ok) {
+    log('helper not listening; restarting via init.d hook');
+    cp.execFile('sh', ['/var/lib/webosbrew/init.d/42-launcher-service'], function () {});
+  }
+}, 30000);
 
 log('start pid=' + process.pid + ' probe=' + PROBE + ' home=' + HOME_ID);
 if (!PROBE) bootLoop();

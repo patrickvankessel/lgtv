@@ -8,7 +8,9 @@ var cp = require('child_process');
 var fs = require('fs');
 
 var PORT = 45621;
-var LOG = '/tmp/launcher-service.log';
+var LOGDIR = '/var/lib/webosbrew/logs';
+try { fs.mkdirSync(LOGDIR, {recursive: true}); } catch (e) { /* ignore */ }
+var LOG = LOGDIR + '/launcher-service.log';
 function log(msg) { try { fs.appendFileSync(LOG, '[' + new Date().toISOString() + '] ' + msg + '\n'); } catch (e) { /* ignore */ } }
 try { fs.writeFileSync('/tmp/launcher-service.pid', String(process.pid)); } catch (e) { /* ignore */ }
 
