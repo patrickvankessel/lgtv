@@ -39,9 +39,10 @@ fi
 
 # The app manager (sam) read the app list before this ran and still has the stock home's
 # native appinfo cached; restart it so it re-reads com.webos.app.home from the mount
-# (systemd brings it straight back). This kills any app running at this moment — the
-# reason the takeover window must eventually be closed by running this earlier in boot.
-systemctl restart sam >>"$LOG" 2>&1 && log "restarted sam" || log "sam restart failed"
+# (systemd brings it straight back). This kills any app running at this moment — so
+# remember what was in front and relaunch it afterwards.
+FG_BEFORE=$(luna-send -n 1 -w 4000 luna://com.webos.applicationManager/getForegroundAppInfo '{}' </dev/null 2>/dev/null | sed -n 's/.*"appId":"\([^"]*\)".*/\1/p')
+systemctl restart sam >>"$LOG" 2>&1 && log "restarted sam (fg before: '$FG_BEFORE')" || log "sam restart failed"
 sleep 4
 
 # Wait for the loopback helper to be listening (boot race; the helper node takes seconds).
@@ -82,5 +83,19 @@ case "$FG" in
     log "home already in front; no launch" ;;
   *)
     log "user app in front ($FG); not launching home" ;;
+esac
+
+# If a user app was in front when the restart hit, it was killed by the restart —
+# bring it back unless it (or home) is already in front again.
+case "$FG_BEFORE" in
+  ""|"com.webos.app.home"|"com.webos.app.inputcommon") ;;
+  *)
+    FG_NOW=$(luna-send -n 1 -w 4000 luna://com.webos.applicationManager/getForegroundAppInfo '{}' </dev/null 2>/dev/null | sed -n 's/.*"appId":"\([^"]*\)".*/\1/p')
+    if [ "$FG_NOW" != "$FG_BEFORE" ]; then
+      luna-send -n 1 -w 5000 luna://com.webos.applicationManager/launch "{\"id\":\"$FG_BEFORE\"}" >>"$LOG" 2>&1
+      log "relaunched '$FG_BEFORE' (was in front before the sam restart)"
+    else
+      log "'$FG_BEFORE' already back in front; no relaunch"
+    fi ;;
 esac
 exit 0
