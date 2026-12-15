@@ -4,7 +4,7 @@
 // (TLS ClientHello / HTTP request). Decode SNI/Host offline.
 var net = require('net');
 var fs = require('fs');
-var LOG = '/tmp/sink-trap.log';
+var LOG = '/var/lib/webosbrew/logs/sink-trap.log';
 
 function log(line) {
   try { fs.appendFileSync(LOG, line + '\n'); } catch (e) {}
