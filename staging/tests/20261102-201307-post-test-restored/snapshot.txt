@@ -1,0 +1,328 @@
+# snapshot 20261102-201307 — post-test-restored
+== uptime ==
+ 20:13:07 up 22 min,  0 users,  load average: 16.66, 15.80, 12.16
+== /etc/hosts mounts ==
+/dev/mmcblk0p55 on /etc/hosts type ext4 (rw,nosuid,relatime,data=ordered)
+== hosts size/lines ==
+483 /etc/hosts
+19
+== markers ==
+LG marker: no
+GH marker: no
+NOT blocked: tags.tiqcdn.com
+blocked: su.lge.com
+NOT blocked: us.ibs.lgappstv.com
+== flags ==
+adblock_enabled: (missing = off)
+hbc_block_updates: YES
+== LG conf ==
+domains.thinq=on
+domains.lgchannels=on
+== LG ctl status ==
+autostart=off
+hosts=external
+blocklist=500
+dns_filter=no
+dns_filter_generation=
+dns_filter_rules=
+connman_nameservers=
+dns_filter_ipv6_mode=
+connman_ipv6=
+stubs=0
+domains.acr=on
+domains.smartad=on
+domains.quickset=off
+domains.dashboard=on
+domains.telemetry=on
+domains.sdp=on
+domains.lgchannels=on
+domains.updates=off
+domains.thinq=on
+domains.wiselg=off
+dns.filter=off
+dns.disable_ipv6=off
+voice.stop=on
+ads.stop=on
+lan.block=off
+== firmware hosts source ==
+-rw-r--r--    1 root     root           483 Nov  2 17:40 /var/lib/webosbrew/hosts-firmware
+
+== foreground ==
+{"errorCode":2,"returnValue":false,"errorText":"invalid parameters"}
+
+== /etc/hosts (full) ==
+127.0.0.1	localhost.localdomain		localhost
+
+# The following lines are desirable for IPv6 capable hosts
+::1     localhost ip6-localhost ip6-loopback
+fe00::0 ip6-localnet
+ff00::0 ip6-mcastprefix
+ff02::1 ip6-allnodes
+ff02::2 ip6-allrouters
+127.0.0.1 snu.lge.com
+::1 snu.lge.com
+127.0.0.1 su.lge.com
+::1 su.lge.com
+127.0.0.1 su-ssl.lge.com
+::1 su-ssl.lge.com
+127.0.0.1 snu-dev.lge.com
+::1 snu-dev.lge.com
+127.0.0.1 su-dev.lge.com
+::1 su-dev.lge.com
+127.0.0.1 nsu.lge.com
+::1 nsu.lge.com
+
+== mounts (hosts-ish) ==
+/dev/mmcblk0p55 on /etc/hosts type ext4 (rw,nosuid,relatime,data=ordered)
+
+== netstat ==
+Active Internet connections (servers and established)
+Proto Recv-Q Send-Q Local Address           Foreign Address         State       
+tcp        0      0 127.0.0.1:36801         0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:36866           0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1733            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:18181           0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1385            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1322            0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.1:34060         0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1261            0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.1:45621         0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.1:53            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:22              0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1527            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:9080            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:7000            0.0.0.0:*               LISTEN      
+tcp        0      0 127.0.0.1:37528         0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:3000            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:3001            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1211            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:1630            0.0.0.0:*               LISTEN      
+tcp        0      0 0.0.0.0:2046            0.0.0.0:*               LISTEN      
+tcp        0      0 192.168.1.184:42174     44.215.130.62:443       ESTABLISHED 
+tcp        0      0 127.0.0.1:36712         127.0.0.1:34060         ESTABLISHED 
+tcp        0      0 192.168.1.184:57842     13.33.67.70:443         ESTABLISHED 
+tcp        0      0 192.168.1.184:55358     3.233.158.26:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:1211      192.168.1.1:46268       TIME_WAIT   
+tcp        0      0 192.168.1.184:48508     35.163.241.244:443      TIME_WAIT   
+tcp        0      0 127.0.0.1:37528         127.0.0.1:37832         ESTABLISHED 
+tcp        0      0 192.168.1.184:42084     13.33.252.71:443        ESTABLISHED 
+tcp       25      0 192.168.1.184:57798     151.205.18.142:443      CLOSE_WAIT  
+tcp        0      0 192.168.1.184:54042     151.205.18.146:443      ESTABLISHED 
+tcp        0      0 192.168.1.184:54122     151.205.18.146:443      ESTABLISHED 
+tcp        0      0 192.168.1.184:33948     192.168.1.172:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:1630      192.168.1.1:50758       TIME_WAIT   
+tcp        0      0 127.0.0.1:34060         127.0.0.1:36712         ESTABLISHED 
+tcp        0      0 192.168.1.184:47834     3.33.170.248:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:48962     13.33.252.14:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:2046      192.168.1.1:46570       TIME_WAIT   
+tcp        0      0 192.168.1.184:33936     192.168.1.172:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:43358     104.20.33.200:443       ESTABLISHED 
+tcp        0      0 192.168.1.184:40444     13.59.143.154:443       ESTABLISHED 
+tcp        0      0 192.168.1.184:53644     192.168.1.173:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:35642     192.168.1.170:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:1385      192.168.1.1:46196       TIME_WAIT   
+tcp        0      0 192.168.1.184:33954     192.168.1.172:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:53608     192.168.1.173:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:9080      192.168.1.161:45480     ESTABLISHED 
+tcp        0      0 192.168.1.184:22        192.168.1.183:58168     TIME_WAIT   
+tcp        0      0 192.168.1.184:53630     192.168.1.173:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:53642     192.168.1.173:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:53636     192.168.1.173:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:56402     142.251.157.4:443       ESTABLISHED 
+tcp        0     36 192.168.1.184:22        192.168.1.183:58098     ESTABLISHED 
+tcp        0      0 192.168.1.184:44688     13.249.91.111:443       ESTABLISHED 
+tcp        0      0 192.168.1.184:50182     192.168.1.161:9080      ESTABLISHED 
+tcp        0      0 192.168.1.184:55522     3.233.158.26:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:59486     199.127.194.147:443     ESTABLISHED 
+tcp        0      0 127.0.0.1:37832         127.0.0.1:37528         ESTABLISHED 
+tcp        0      0 192.168.1.184:35644     192.168.1.170:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:45684     52.85.31.38:443         ESTABLISHED 
+tcp        0      0 192.168.1.184:33926     192.168.1.172:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:60136     108.139.29.114:443      ESTABLISHED 
+tcp        0      0 192.168.1.184:52482     34.110.133.47:443       ESTABLISHED 
+tcp        0      0 192.168.1.184:47598     34.233.79.31:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:54278     108.138.128.2:443       ESTABLISHED 
+tcp        0      0 192.168.1.184:45186     3.168.122.54:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:57904     99.84.234.84:443        ESTABLISHED 
+tcp        0      0 192.168.1.184:35670     192.168.1.170:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:35664     192.168.1.170:1400      TIME_WAIT   
+tcp        0      0 192.168.1.184:1322      192.168.1.1:45572       TIME_WAIT   
+tcp        0      0 :::43660                :::*                    LISTEN      
+tcp        0      0 :::8080                 :::*                    LISTEN      
+tcp        0      0 :::1842                 :::*                    LISTEN      
+tcp        0      0 ::1:53                  :::*                    LISTEN      
+tcp        0      0 :::22                   :::*                    LISTEN      
+udp        0      0 0.0.0.0:47157           0.0.0.0:*                           
+udp        0      0 127.0.0.1:53            0.0.0.0:*                           
+udp        0      0 192.168.1.184:55685     8.8.8.8:53              ESTABLISHED 
+udp        0      0 192.168.1.184:37300     192.168.1.1:53          ESTABLISHED 
+udp        0      0 0.0.0.0:47917           0.0.0.0:*                           
+udp        0      0 0.0.0.0:39756           0.0.0.0:*                           
+udp        0      0 127.0.0.1:48072         127.0.0.1:53            ESTABLISHED 
+udp        0      0 192.168.1.184:44240     192.168.1.1:53          ESTABLISHED 
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           
+udp        0      0 0.0.0.0:5353            0.0.0.0:*                           
+udp        0      0 192.168.1.184:60688     192.168.1.1:53          ESTABLISHED 
+udp        0      0 127.0.0.1:42298         127.0.0.1:42298         ESTABLISHED 
+udp        0      0 0.0.0.0:56700           0.0.0.0:*                           
+udp        0      0 0.0.0.0:54930           0.0.0.0:*                           
+udp        0      0 127.0.0.1:57080         0.0.0.0:*                           
+udp        0      0 0.0.0.0:1900            0.0.0.0:*                           
+udp        0      0 239.255.255.250:1900    0.0.0.0:*                           
+udp        0      0 239.255.255.250:1900    0.0.0.0:*                           
+udp        0      0 239.255.255.250:1900    0.0.0.0:*                           
+udp        0      0 0.0.0.0:1900            0.0.0.0:*                           
+udp        0      0 192.168.1.184:42920     192.168.1.1:53          ESTABLISHED 
+udp        0      0 ::1:53                  :::*                                
+udp        0      0 :::5353                 :::*                                
+udp        0      0 ::1:38198               ::1:53                  ESTABLISHED 
+udp        0      0 :::50490                :::*                                
+Active UNIX domain sockets (servers and established)
+Proto RefCnt Flags       Type       State         I-Node Path
+unix  2      [ ]         DGRAM                     13311 /tmp/gal_client_0x0787_0x081f
+unix  2      [ ]         DGRAM                     32543 /var/run/wpa_supplicant/p2p0
+unix  2      [ ACC ]     STREAM     LISTENING      10028 /tmp/remotelogger
+unix  2      [ ACC ]     STREAM     LISTENING      12722 @Audiod-Shared-Properties
+unix  2      [ ]         DGRAM                     75837 /tmp/gal_client_0x232c_0x232c
+unix  2      [ ACC ]     STREAM     LISTENING      10236 @/tmp/dbus-DXkWvP0M69
+unix  2      [ ACC ]     STREAM     LISTENING      10085 /var/run/dbus/system_bus_socket
+unix  2      [ ACC ]     STREAM     LISTENING      14955 /var/run/luna-service2/com.palm.hub
+unix  2      [ ACC ]     STREAM     LISTENING      18295 /var/run/pulse/native
+unix  2      [ ACC ]     STREAM     LISTENING      34169 /var/run/unified_service_server
+unix  2      [ ]         DGRAM                     20601 /tmp/gal_client_0x094e_0x094e
+unix  2      [ ACC ]     STREAM     LISTENING      13177 /tmp/xdg/wayland-0
+unix  2      [ ACC ]     STREAM     LISTENING      36988 /var/run/mdnsd
+unix  2      [ ]         DGRAM                     12672 /tmp/gal_client_0x06ee_0x0716
+unix  2      [ ACC ]     SEQPACKET  LISTENING      27783 /run/udev/control
+unix  2      [ ]         DGRAM                     12692 /tmp/gal_svr_daemon
+unix  2      [ ACC ]     STREAM     LISTENING      33188 /tmp//audio.a2dp_ctrl
+unix  2      [ ACC ]     SEQPACKET  LISTENING      18614 /var/run/criu_service.socket
+unix  2      [ ACC ]     STREAM     LISTENING      21674 @palmaudio
+unix  2      [ ]         DGRAM                     13778 /tmp/kadpd_ipc_server
+unix  126    [ ]         DGRAM                     12756 /dev/log
+unix  2      [ ]         DGRAM                      9176 /run/systemd/notify
+unix  2      [ ]         DGRAM                      9178 /run/systemd/cgroups-agent
+unix  2      [ ACC ]     STREAM     LISTENING       9182 /run/systemd/private
+unix  2      [ ACC ]     STREAM     LISTENING      21227 /run/avahi-daemon/socket
+unix  3      [ ]         SEQPACKET  CONNECTED      69179 @00004
+unix  2      [ ]         DGRAM                     32497 /var/run/wpa_supplicant/wlan0
+unix  3      [ ]         SEQPACKET  CONNECTED      40936 @00002
+unix  3      [ ]         SEQPACKET  CONNECTED      69176 @00003
+unix  3      [ ]         STREAM     CONNECTED     110288 
+unix  3      [ ]         STREAM     CONNECTED      67845 
+unix  3      [ ]         STREAM     CONNECTED      57215 
+unix  3      [ ]         STREAM     CONNECTED      46830 
+unix  3      [ ]         STREAM     CONNECTED      46753 
+unix  3      [ ]         STREAM     CONNECTED      32037 
+unix  3      [ ]         STREAM     CONNECTED      30616 
+unix  2      [ ]         DGRAM                     25541 
+unix  3      [ ]         STREAM     CONNECTED      30295 /var/run/luna-service2/com.palm.hub
+unix  3      [ ]         STREAM     CONNECTED      25085 
+unix  3      [ ]         STREAM     CONNECTED      20261 
+unix  3      [ ]         STREAM     CONNECTED      21107 
+unix  3      [ ]         STREAM     CONNECTED      19983 
+unix  3      [ ]         STREAM     CONNECTED      52903 
+unix  3      [ ]         STREAM     CONNECTED      47478 
+unix  3      [ ]         STREAM     CONNECTED      43830 
+unix  3      [ ]         STREAM     CONNECTED      41514 
+unix  3      [ ]         STREAM     CONNECTED      36798 
+unix  3      [ ]         STREAM     CONNECTED      34176 
+unix  3      [ ]         STREAM     CONNECTED      25308 
+unix  3      [ ]         STREAM     CONNECTED      22813 
+unix  3      [ ]         STREAM     CONNECTED      20203 
+unix  3      [ ]         STREAM     CONNECTED      66590 
+unix  3      [ ]         STREAM     CONNECTED      61585 
+unix  3      [ ]         STREAM     CONNECTED      61548 
+unix  3      [ ]         STREAM     CONNECTED      47504 
+unix  3      [ ]         STREAM     CONNECTED      46800 
+unix  3      [ ]         STREAM     CONNECTED      44257 
+unix  3      [ ]         SEQPACKET  CONNECTED      40934 
+unix  3      [ ]         STREAM     CONNECTED      36018 
+unix  3      [ ]         STREAM     CONNECTED      24779 
+unix  3      [ ]         STREAM     CONNECTED      20744 
+unix  3      [ ]         STREAM     CONNECTED      15181 /var/run/luna-service2/com.palm.hub
+unix  3      [ ]         STREAM     CONNECTED      65915 
+unix  3      [ ]         STREAM     CONNECTED      60942 
+unix  3      [ ]         STREAM     CONNECTED      57282 
+unix  3      [ ]         STREAM     CONNECTED      47494 
+unix  3      [ ]         STREAM     CONNECTED      43212 
+unix  3      [ ]         STREAM     CONNECTED      43123 
+unix  3      [ ]         STREAM     CONNECTED      43093 
+unix  3      [ ]         STREAM     CONNECTED      36659 
+unix  3      [ ]         STREAM     CONNECTED      19991 
+unix  3      [ ]         STREAM     CONNECTED     110422 
+unix  3      [ ]         STREAM     CONNECTED     111231 
+unix  3      [ ]         STREAM     CONNECTED      67823 
+unix  3      [ ]         STREAM     CONNECTED      54316 
+unix  3      [ ]         STREAM     CONNECTED      45969 
+unix  3      [ ]         STREAM     CONNECTED      36725 
+unix  3      [ ]         STREAM     CONNECTED      32732 
+unix  3      [ ]         STREAM     CONNECTED      32068 
+unix  3      [ ]         STREAM     CONNECTED      32060 
+unix  3      [ ]         STREAM     CONNECTED      30248 
+unix  3      [ ]         STREAM     CONNECTED      26241 /var/run/luna-service2/com.palm.hub
+unix  3      [ ]         STREAM     CONNECTED      24383 
+unix  3      [ ]         STREAM     CONNECTED      25051 
+unix  3      [ ]         STREAM     CONNECTED      22731 
+unix  2      [ ]         DGRAM                     18281 
+unix  3      [ ]         STREAM     CONNECTED      66860 
+unix  3      [ ]         STREAM     CONNECTED      62180 
+unix  3      [ ]         STREAM     CONNECTED      36801 
+unix  3      [ ]         STREAM     CONNECTED      36787 
+unix  3      [ ]         STREAM     CONNECTED      35939 
+unix  3      [ ]         STREAM     CONNECTED      30367 
+unix  3      [ ]         STREAM     CONNECTED      24365 /var/run/luna-service2/com.palm.hub
+unix  3      [ ]         STREAM     CONNECTED     114237 
+unix  3      [ ]         STREAM     CONNECTED     114001 
+unix  2      [ ]         DGRAM                     61099 
+unix  3      [ ]         STREAM     CONNECTED      59055 
+unix  3      [ ]         STREAM     CONNECTED      58998 
+unix  3      [ ]         STREAM     CONNECTED      58867 
+unix  3      [ ]         STREAM     CONNECTED      45772 
+unix  3      [ ]         STREAM     CONNECTED      40046 
+unix  3      [ ]         STREAM     CONNECTED      32123 
+unix  3      [ ]         STREAM     CONNECTED      31740 
+unix  3      [ ]         STREAM     CONNECTED      28836 
+unix  2      [ ]         DGRAM                     20115 
+unix  3      [ ]         STREAM     CONNECTED     111316 
+unix  3      [ ]         STREAM     CONNECTED     105760 
+unix  3      [ ]         STREAM     CONNECTED      59743 
+unix  3      [ ]         STREAM     CONNECTED      58505 
+unix  3      [ ]         STREAM     CONNECTED      52899 
+unix  3      [ ]         STREAM     CONNECTED      52625 
+unix  3      [ ]         STREAM     CONNECTED      41218 
+unix  2      [ ]         DGRAM                     36358 
+unix  3      [ ]         STREAM     CONNECTED      29599 
+unix  3      [ ]         STREAM     CONNECTED      29539 
+unix  3      [ ]         STREAM     CONNECTED      20545 
+unix  3      [ ]         STREAM     CONNECTED      88083 
+unix  3      [ ]         STREAM     CONNECTED      61027 
+unix  3      [ ]         STREAM     CONNECTED      46759 
+unix  3      [ ]         STREAM     CONNECTED      43121 
+unix  3      [ ]         STREAM     CONNECTED      43091 
+unix  3      [ ]         STREAM     CONNECTED      36657 
+unix  3      [ ]         STREAM     CONNECTED      37108 
+unix  3      [ ]         STREAM     CONNECTED      25305 
+unix  3      [ ]         STREAM     CONNECTED      20201 
+unix  3      [ ]         STREAM     CONNECTED      19300 
+unix  3      [ ]         STREAM     CONNECTED     114230 
+unix  3      [ ]         STREAM     CONNECTED      67439 
+unix  3      [ ]         STREAM     CONNECTED      46811 
+unix  3      [ ]         STREAM     CONNECTED      36539 
+unix  3      [ ]         STREAM     CONNECTED      32030 
+unix  3      [ ]         STREAM     CONNECTED      25540 
+unix  3      [ ]         STREAM     CONNECTED      28838 
+unix  3      [ ]         STREAM     CONNECTED      21048 
+unix  3      [ ]         STREAM     CONNECTED      19985 
+unix  3      [ ]         STREAM     CONNECTED      16786 /var/run/luna-service2/com.palm.hub
+unix  3      [ ]         STREAM     CONNECTED      66837 
+unix  3      [ ]         STREAM     CONNECTED      47426 
+unix  3      [ ]         STREAM     CONNECTED      41498 
+unix  3      [ ]         DGRAM                     38840 
+unix  3      [ ]         STREAM     CONNECTED      33186 
+unix  3      [ ]         STREAM     CONNECTED      24358 /var/run/luna-service2/com.palm.hub
+unix  3      [ ]         STREAM     CONNECTED      22568 
+unix  3      [ ]         STREAM     CONNECTED      19994 
+unix  3      [ ]         STREAM     CONNECTED      19906 
+unix  3      [ ]         STREAM     CONNECTED      67827 

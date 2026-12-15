@@ -1,0 +1,19 @@
+[14:00:44] connecting to wss://192.168.1.184:3001
+[14:00:44] tracking 4 files in /root/lgtv/tools/slopbro/wwwroot (source=embedded+dir)
+[14:00:44] serving files from /root/lgtv/tools/slopbro/wwwroot at https://airplane-donated-bullet-feet.trycloudflare.com/index.html?script=autoroot.sh&files=package.json;main.js&debug&fake-service-path=/usr/palm/services/com.palm.service.devmode
+[14:00:44] using stored client key
+[14:00:44] registered
+[14:00:44] using forced webOS version: 6
+[14:00:44] confirmed app is installed: com.webos.app.adoverlayex
+[14:00:44] launching com.webos.app.adoverlayex -> https://airplane-donated-bullet-feet.trycloudflare.com/index.html?script=autoroot.sh&files=package.json;main.js&debug&fake-service-path=/usr/palm/services/com.palm.service.devmode
+[14:00:44] waiting for all tracked files to be requested
+[14:00:45] served required file: index.html (1/4)
+127.0.0.1 - - [27/Oct/2026 14:00:45] "GET /index.html?script=autoroot.sh&files=package.json;main.js&debug&fake-service-path=/usr/palm/services/com.palm.service.devmode HTTP/1.1" 200 -
+[14:00:45] served required file: autoroot.sh (2/4)
+127.0.0.1 - - [27/Oct/2026 14:00:45] "GET /autoroot.sh HTTP/1.1" 200 -
+[14:00:45] served required file: package.json (3/4)
+127.0.0.1 - - [27/Oct/2026 14:00:45] "GET /package.json HTTP/1.1" 200 -
+[14:00:46] served required file: main.js (4/4)
+127.0.0.1 - - [27/Oct/2026 14:00:46] "GET /main.js HTTP/1.1" 200 -
+[14:00:46] done; all tracked files were requested (❛ ᴗ ❛)
+{"id": "com.webos.app.adoverlayex", "returnValue": true, "sessionId": "Y29tLndlYm9zLmFwcC5hZG92ZXJsYXlleA=="}

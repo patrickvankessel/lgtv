@@ -1,0 +1,18 @@
+[*] Preflight
+    ping OK
+    SSAP 3001 OK
+[*] starting cloudflared quick tunnel -> localhost:8080 (log: /tmp/slopbro-cf.igACvd.log)
+    tunnel ready: https://bridges-together-crystal-definition.trycloudflare.com
+
+[*] Reminder before continuing:
+    - Quick Start+ must be OFF (Settings > General > Devices > TV Management)
+    - Firmware should still be 03.53.45; decline update prompts
+    - Accept the pairing prompt on the TV when it appears
+
+[*] Running: python3 slopbro.py --debug --webos-version 6 192.168.1.184 
+[13:51:21] connecting to wss://192.168.1.184:3001
+[13:51:21] tracking 4 files in /root/lgtv/tools/slopbro/wwwroot (source=embedded+dir)
+[13:51:21] serving files from /root/lgtv/tools/slopbro/wwwroot at https://bridges-together-crystal-definition.trycloudflare.com/index.html?script=autoroot.sh&files=package.json;main.js&debug&fake-service-path=/usr/palm/services/com.palm.service.devmode
+[13:51:21] no stored client key; pairing will be requested
+[13:51:21] accept the pairing prompt on the TV screen ...
+[*] tunnel stopped

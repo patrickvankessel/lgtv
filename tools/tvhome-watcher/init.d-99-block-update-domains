@@ -1,0 +1,76 @@
+#!/bin/sh
+# lgtv project — boot hook: keep the 6 LG firmware-update domains blocked.
+#
+# 2026-11-02: converted from appends to a bind-mount. With the ad-blocking layers
+# disabled (Life's Good boot apply + Glasshouse adblock), /etc/hosts is the stock
+# read-only file at boot, so `>> /etc/hosts` appends silently fail. This script
+# generates a hosts file (current content + the 6 domains) and bind-mounts it.
+# RAM-only; a reboot re-runs this script (which re-mounts).
+#
+# 2026-11-03: the old "any mount present -> exit" guard was wrong: at boot the
+# Homebrew Channel always mounts a table carrying only 4 of the 6 domains
+# (snu, su-dev, su, su-ssl — missing snu-dev, nsu), and the Glasshouse server
+# mounts its own minimal table (same 4) a few seconds after init.d runs. So now:
+# verify all 6 are present; if not, top up (generate from current /etc/hosts +
+# the missing domains, mount on top). A short background worker re-checks a few
+# times to cover the Glasshouse server's later mount.
+#
+# Deployed at /var/lib/webosbrew/init.d/99-block-update-domains
+# Live apply:  sh /var/lib/webosbrew/init.d/99-block-update-domains
+# Undo (until reboot): umount /etc/hosts
+# Undo (permanent):    rm /var/lib/webosbrew/init.d/99-block-update-domains
+
+GEN=/var/lib/webosbrew/hosts-firmware
+DOMAINS="snu.lge.com su.lge.com su-ssl.lge.com snu-dev.lge.com su-dev.lge.com nsu.lge.com"
+LOG=/var/lib/webosbrew/update-domains.log
+
+log() { echo "$(date): $*" >> "$LOG" 2>/dev/null; }
+
+missing_domains() {
+    m=""
+    for d in $DOMAINS; do
+        grep -qE "(^|[[:space:]])$d([[:space:]]|$)" /etc/hosts 2>/dev/null || m="$m $d"
+    done
+    echo "$m"
+}
+
+hosts_ours() { grep -q "lgtv-firmware-update-domains" /etc/hosts 2>/dev/null; }
+
+top_up() {
+    m="$(missing_domains)"
+    [ -z "$m" ] && return 0
+    # Remove our own previous layer (up to 3), revealing whatever is underneath.
+    n=0
+    while hosts_ours && [ "$n" -lt 3 ]; do
+        umount /etc/hosts 2>/dev/null || break
+        n=$((n + 1))
+    done
+    m="$(missing_domains)"
+    [ -z "$m" ] && { log "underlying table already complete"; return 0; }
+    cat /etc/hosts > "$GEN" 2>/dev/null || : > "$GEN"
+    echo "# lgtv-firmware-update-domains" >> "$GEN"
+    for d in $m; do
+        echo "127.0.0.1 $d" >> "$GEN"
+        echo "::1 $d" >> "$GEN"
+    done
+    if mount --bind "$GEN" /etc/hosts; then
+        log "mounted, added:$m"
+        return 0
+    fi
+    log "mount failed"
+    return 1
+}
+
+top_up
+
+# The Glasshouse server can mount its own minimal table a few seconds after
+# init.d; re-check a few times so the final state has all 6.
+(
+    sleep 15
+    top_up
+    sleep 30
+    top_up
+    sleep 60
+    top_up
+) &
+exit 0

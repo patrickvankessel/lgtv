@@ -1,0 +1,15 @@
+# SSH keys / private material — never commit
+staging/keys/
+
+# Third-party clones + binaries (not ours; provenance in docs/ + staging/)
+tools/slopbro/
+tools/glasshouse/
+tools/tunnel/
+
+# Binary artifacts (checksums/manifests kept alongside)
+staging/ipk/*.ipk
+
+# Junk
+__pycache__/
+*.pyc
+.DS_Store

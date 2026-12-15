@@ -1,0 +1,15 @@
+{
+    "board_type": "O20_ATSC",
+    "device_name": "o20n",
+    "hardware_id": "HE_DTV_W21O_AFABATAA",
+    "hardware_revision": "BOARD_DV_1ST",
+    "keyboard_type": "virtual",
+    "modem_present": "N",
+    "nduid": "bf13f8991578d817725e36ad6f75be51be61ad1b",
+    "product_id": "OLED77C1PUB",
+    "ram_size": "3 GB",
+    "serial_number": "201RMYA25074",
+    "storage_size": "8 GB",
+    "wifi_addr": "64:CB:E9:2B:95:10",
+    "wired_addr": "74:E6:B8:2C:99:80"
+}

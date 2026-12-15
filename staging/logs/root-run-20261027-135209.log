@@ -1,0 +1,26 @@
+[*] Preflight
+    ping OK
+    SSAP 3001 OK
+[*] starting cloudflared quick tunnel -> localhost:8080 (log: /tmp/slopbro-cf.prB3cX.log)
+    tunnel ready: https://december-these-isa-creativity.trycloudflare.com
+
+[*] Reminder before continuing:
+    - Quick Start+ must be OFF (Settings > General > Devices > TV Management)
+    - Firmware should still be 03.53.45; decline update prompts
+    - Accept the pairing prompt on the TV when it appears
+
+[*] Running: python3 slopbro.py --debug --webos-version 6 192.168.1.184 
+[13:52:14] connecting to wss://192.168.1.184:3001
+[13:52:14] tracking 4 files in /root/lgtv/tools/slopbro/wwwroot (source=embedded+dir)
+[13:52:14] serving files from /root/lgtv/tools/slopbro/wwwroot at https://december-these-isa-creativity.trycloudflare.com/index.html?script=autoroot.sh&files=package.json;main.js&debug&fake-service-path=/usr/palm/services/com.palm.service.devmode
+[13:52:14] no stored client key; pairing will be requested
+[13:52:14] accept the pairing prompt on the TV screen ...
+[13:52:16] registered; client key saved
+[13:52:16] using forced webOS version: 6
+[13:52:17] confirmed app is installed: com.webos.app.adoverlayex
+[13:52:17] launching com.webos.app.adoverlayex -> https://december-these-isa-creativity.trycloudflare.com/index.html?script=autoroot.sh&files=package.json;main.js&debug&fake-service-path=/usr/palm/services/com.palm.service.devmode
+[13:52:18] waiting for all tracked files to be requested
+127.0.0.1 - - [27/Oct/2026 13:53:52] code 404, message File not found
+127.0.0.1 - - [27/Oct/2026 13:53:52] "GET /robots.txt HTTP/1.1" 404 -
+Terminated
+[*] tunnel stopped

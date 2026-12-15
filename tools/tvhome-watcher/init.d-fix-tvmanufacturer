@@ -1,0 +1,29 @@
+#!/bin/sh
+# lgtv project — boot hook: restore tv.model.TVManufacturer.
+#
+# Why: configd's composed config on this TV lacks tv.model.TVManufacturer.
+# Disney+ 24.5.8 and Peacock 7.4.302 (both updated 2026-10-27) require it during
+# their Device-layer init; without it they hang forever on the loading screen.
+# `setConfigs` is RAM-only (no disk persistence in configd), so re-apply each boot.
+#
+# Note: luna-send without a TTY only works with -w and stdin redirected from
+# /dev/null; otherwise the call is silently never sent. (Verified 2026-10-27.)
+#
+# Deployed at /var/lib/webosbrew/init.d/30-fix-tvmanufacturer
+# Undo: rm /var/lib/webosbrew/init.d/30-fix-tvmanufacturer; reboot
+
+VALUE="LG Electronics"
+
+for i in 1 2 3; do
+    luna-send -n 1 -w 3000 luna://com.webos.service.config/setConfigs \
+        "{\"configs\":{\"tv.model.TVManufacturer\":\"$VALUE\"}}" </dev/null >/dev/null 2>&1
+    sleep 2
+    cur=$(luna-send -n 1 -w 3000 luna://com.webos.service.config/getConfigs \
+        '{"configNames":["tv.model.TVManufacturer"]}' </dev/null 2>/dev/null)
+    case "$cur" in
+        *"$VALUE"*) echo "fix-tvmanufacturer: ok (attempt $i)"; exit 0 ;;
+    esac
+done
+
+echo "fix-tvmanufacturer: FAILED after 3 attempts"
+exit 0

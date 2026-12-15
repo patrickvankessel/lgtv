@@ -1,0 +1,5 @@
+#!/bin/sh
+# webosbrew boot hook: make the launcher the system home (RAM-only). See launcher-as-home.sh.
+# Undo: rm /var/lib/webosbrew/init.d/45-launcher-as-home; reboot.
+[ -x /var/lib/tvhome-watcher/launcher-as-home.sh ] && sh /var/lib/tvhome-watcher/launcher-as-home.sh
+exit 0

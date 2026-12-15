@@ -1,0 +1,9 @@
+#!/bin/sh
+# webosbrew boot hook: start the launcher loopback helper (see launcher-service.js).
+# Undo: rm /var/lib/webosbrew/init.d/42-launcher-service; kill "$(cat /tmp/launcher-service.pid)"; reboot.
+[ -f /var/lib/tvhome-watcher/launcher-service.js ] || exit 0
+if [ -f /tmp/launcher-service.pid ] && kill -0 "$(cat /tmp/launcher-service.pid)" 2>/dev/null; then
+  exit 0
+fi
+setsid nohup /usr/bin/node /var/lib/tvhome-watcher/launcher-service.js </dev/null >/tmp/launcher-service.out 2>&1 &
+exit 0

@@ -1,0 +1,7 @@
+#!/bin/sh
+# inputhook boot hook (lgtv project). Replaces the stock script from the
+# inputhook app, which could inject before lginput2/micomservice had settled.
+# Just launches the worker detached so boot is never blocked.
+# Undo: rm /var/lib/webosbrew/init.d/inputhook (or restore the app's script).
+setsid sh /var/lib/tvhome-watcher/inputhook-boot.sh </dev/null >/dev/null 2>&1 &
+exit 0
